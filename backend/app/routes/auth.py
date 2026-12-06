@@ -42,15 +42,17 @@ def _set_auth_cookies(response: Response, jwt_token: str) -> None:
         max_age=max_age,
         path="/",
     )
+    csrf_token = generate_opaque_token(24)
     response.set_cookie(
         key=settings.CSRF_COOKIE_NAME,
-        value=generate_opaque_token(24),
+        value=csrf_token,
         httponly=False,
         secure=settings.is_cookie_secure,
         samesite=settings.COOKIE_SAMESITE,
         max_age=max_age,
         path="/",
     )
+    response.headers["X-CSRF-Token"] = csrf_token
 
 
 def _clear_auth_cookies(response: Response) -> None:

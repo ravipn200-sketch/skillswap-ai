@@ -27,7 +27,9 @@ apiClient.interceptors.request.use(
   (config) => {
     const method = (config.method || 'get').toLowerCase();
     if (['post', 'put', 'patch', 'delete'].includes(method)) {
-      const csrfToken = getCookie('skillswap_csrf');
+      const csrfToken =
+        getCookie('skillswap_csrf') ||
+        (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('skillswap_csrf_token') : null);
       if (csrfToken) {
         config.headers['X-CSRF-Token'] = csrfToken;
       }
@@ -38,7 +40,16 @@ apiClient.interceptors.request.use(
 );
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const csrfHeader = response.headers?.['x-csrf-token'];
+    if (csrfHeader && typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem('skillswap_csrf_token', csrfHeader);
+    }
+    if (response.config?.url?.includes('/auth/logout') && typeof sessionStorage !== 'undefined') {
+      sessionStorage.removeItem('skillswap_csrf_token');
+    }
+    return response;
+  },
   (error) => {
     const apiError = error.response?.data?.error;
     const detailMessage = Array.isArray(apiError?.details) && apiError.details.length > 0
