@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -72,7 +72,7 @@ export default function HomePage() {
           </h1>
 
           <p style={{ fontSize: '1.08rem', color: 'var(--color-text-muted)', maxWidth: '540px' }}>
-            SkillSwap AI connects curious learners, generous mentors, structured courses, and
+            SWAPSPEAR connects curious learners, generous mentors, structured courses, and
             personalized AI guidance in one calm, focused workspace.
           </p>
 
@@ -146,7 +146,7 @@ export default function HomePage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
           <h2 style={{ fontSize: '1.65rem' }}>Platform Foundation</h2>
           <p style={{ color: 'var(--color-text-muted)' }}>
-            Core pillars ready for modular expansion across the SkillSwap AI ecosystem.
+            Core pillars ready for modular expansion across the SWAPSPEAR ecosystem.
           </p>
         </div>
 

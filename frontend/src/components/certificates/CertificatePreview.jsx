@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Award, Printer, X } from 'lucide-react';
 
 export default function CertificatePreview({ certificate, onClose }) {
@@ -67,7 +67,7 @@ export default function CertificatePreview({ certificate, onClose }) {
             <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#173F3A]/15 pt-5 text-left text-xs text-[#242B28]/75 sm:flex-row sm:items-end">
               <div className="space-y-1">
                 <p className="font-semibold text-[#173F3A]">
-                  Issued by {certificate.issuer_name || 'SkillSwap AI'}
+                  Issued by {certificate.issuer_name || 'SWAPSPEAR'}
                 </p>
                 <p>
                   Issue Date:{' '}

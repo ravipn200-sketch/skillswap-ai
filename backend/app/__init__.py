@@ -1,1 +1,1 @@
-"""SkillSwap AI Backend Application Package."""
+﻿"""SWAPSPEAR Backend Application Package."""

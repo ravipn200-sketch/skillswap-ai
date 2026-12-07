@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Save } from 'lucide-react';
-import { createCourse, submitOrPublishCourse } from '../services/courseService';
+import { ArrowLeft, ArrowRight, CheckCircle2, Save, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { checkInstructorEligibility, createCourse, submitOrPublishCourse } from '../services/courseService';
 import { fetchSkillCategories, fetchSkills } from '../services/skillService';
 import CurriculumBuilder from '../components/courses/CurriculumBuilder';
 
@@ -20,6 +20,7 @@ export default function CourseCreationWizard() {
   const [skills, setSkills] = useState([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [eligibility, setEligibility] = useState(null);
 
   const [form, setForm] = useState({
     title: '',
@@ -44,7 +45,7 @@ export default function CourseCreationWizard() {
             title: 'Welcome & Course Overview',
             content_type: 'text',
             video_url: '',
-            text_content: 'Welcome to this SkillSwap AI course.',
+            text_content: 'Welcome to this SWAPSPEAR course.',
             duration_minutes: 10,
             resources: [],
           },
@@ -53,6 +54,7 @@ export default function CourseCreationWizard() {
     ],
     is_free: true,
     price: 0,
+    certificate_verification_code: '',
   });
 
   useEffect(() => {
@@ -71,6 +73,18 @@ export default function CourseCreationWizard() {
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!form.skill_id) return;
+    checkInstructorEligibility({
+      skill_id: form.skill_id,
+      ...(form.certificate_verification_code.trim()
+        ? { certificate_verification_code: form.certificate_verification_code.trim() }
+        : {}),
+    })
+      .then((res) => setEligibility(res))
+      .catch(() => setEligibility(null));
+  }, [form.skill_id, form.certificate_verification_code]);
 
   const handleSaveCourse = async (publishAction) => {
     setError('');
@@ -98,6 +112,7 @@ export default function CourseCreationWizard() {
         sections: form.sections,
         is_free: form.is_free,
         price: form.is_free ? 0 : Number(form.price) || 0,
+        certificate_verification_code: form.certificate_verification_code.trim() || null,
       };
 
       const created = await createCourse(payload);
@@ -152,6 +167,44 @@ export default function CourseCreationWizard() {
         {step === 1 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <h2 style={{ fontSize: '1.35rem' }}>Basic Information</h2>
+
+            <div
+              style={{
+                padding: '0.85rem 1rem',
+                borderRadius: '0.75rem',
+                border: '1px solid var(--border)',
+                background: eligibility?.creator_verified ? 'rgba(16, 185, 129, 0.08)' : 'rgba(245, 158, 11, 0.08)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.55rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, fontSize: '0.92rem' }}>
+                {eligibility?.creator_verified ? (
+                  <ShieldCheck size={18} color="#10b981" />
+                ) : (
+                  <ShieldAlert size={18} color="#d97706" />
+                )}
+                <span>
+                  {eligibility?.creator_verified
+                    ? `Verified Creator (${eligibility.verification_method}${eligibility.verified_certificate_id ? ` • ${eligibility.verified_certificate_id}` : ''})`
+                    : 'Creator & Certificate Verification Check'}
+                </span>
+              </div>
+              <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0 }}>
+                {eligibility?.creator_verified
+                  ? 'Your identity and skill certificate have been verified for course creation.'
+                  : 'Enter a valid SWAPSPEAR Certificate ID or Verification Code for this skill to earn a Verified Creator badge.'}
+              </p>
+              <input
+                type="text"
+                className="form-input"
+                placeholder="Optional: Certificate ID or verification code (e.g. SSAI-...)"
+                value={form.certificate_verification_code}
+                onChange={(e) => setForm({ ...form, certificate_verification_code: e.target.value })}
+              />
+            </div>
+
             <div className="form-field">
               <label className="form-label">Course title *</label>
               <input

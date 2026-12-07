@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Award, CheckCircle2, ShieldAlert, XCircle } from 'lucide-react';
 import { verifyCertificatePublic } from '../services/certificateService';
@@ -32,7 +32,7 @@ export default function CertificateVerificationPage() {
           <div className="flex items-center gap-2">
             <Award className="h-6 w-6 text-[#173F3A]" />
             <span className="text-lg font-bold text-[#173F3A]">
-              SkillSwap AI Certificate Verification
+              SWAPSPEAR Certificate Verification
             </span>
           </div>
           <Link

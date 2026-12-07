@@ -33,6 +33,9 @@ def build_course_document(
     sections: Optional[List[Dict[str, Any]]] = None,
     status: str = "draft",
     visibility: str = "public",
+    creator_verified: bool = False,
+    verification_method: str = "unverified",
+    verified_certificate_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     now = datetime.now(timezone.utc)
     return {
@@ -58,6 +61,10 @@ def build_course_document(
         "is_free": is_free,
         "sections": sections or [],
         "status": status,
+        "visibility": visibility,
+        "creator_verified": creator_verified,
+        "verification_method": verification_method,
+        "verified_certificate_id": verified_certificate_id,
         "visibility": visibility,
         "published_at": now if status == "published" else None,
         "created_at": now,
@@ -108,6 +115,9 @@ def serialize_course(
         "review_count": review_count,
         "is_saved": is_saved,
         "is_enrolled": is_enrolled,
+        "creator_verified": bool(doc.get("creator_verified", False)),
+        "verification_method": doc.get("verification_method", "unverified"),
+        "verified_certificate_id": doc.get("verified_certificate_id"),
         "published_at": doc.get("published_at"),
         "created_at": doc.get("created_at"),
         "updated_at": doc.get("updated_at"),

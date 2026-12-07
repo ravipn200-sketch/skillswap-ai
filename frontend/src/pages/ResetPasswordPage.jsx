@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle2, KeyRound } from 'lucide-react';
@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
           </span>
           <h1 style={{ fontSize: '1.75rem' }}>Reset your password</h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
-            Choose a strong new password for your SkillSwap AI account.
+            Choose a strong new password for your SWAPSPEAR account.
           </p>
         </div>
 

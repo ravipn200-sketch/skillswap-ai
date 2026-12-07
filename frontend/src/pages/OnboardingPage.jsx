@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
@@ -217,7 +217,7 @@ export default function OnboardingPage() {
           <Sparkles size={14} />
           Student Onboarding
         </span>
-        <h1 style={{ fontSize: '1.85rem' }}>Personalize your SkillSwap AI journey</h1>
+        <h1 style={{ fontSize: '1.85rem' }}>Personalize your SWAPSPEAR journey</h1>
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', padding: '2rem' }}>

@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 import smtplib
 from email.message import EmailMessage
 
@@ -21,12 +21,12 @@ def send_password_reset_email(recipient_email: str, reset_token: str) -> bool:
     sender = settings.SMTP_FROM_EMAIL or settings.SMTP_USER
 
     message = EmailMessage()
-    message["Subject"] = "Reset your SkillSwap AI password"
+    message["Subject"] = "Reset your SWAPSPEAR password"
     message["From"] = sender
     message["To"] = recipient_email
     message.set_content(
         "Hello,\n\n"
-        "We received a request to reset your SkillSwap AI password.\n"
+        "We received a request to reset your SWAPSPEAR password.\n"
         f"Use the link below within {settings.PASSWORD_RESET_EXPIRE_MINUTES} minutes:\n\n"
         f"{reset_url}\n\n"
         "If you did not request this, you can safely ignore this email.\n"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Bookmark, ChevronLeft, ChevronRight, Plus, Sparkles } from 'lucide-react';
@@ -327,7 +327,7 @@ export default function ExploreSkillsPage() {
         <div>
           <h2 style={{ fontSize: '1.25rem' }}>Can&apos;t find your skill? Add your own</h2>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.92rem' }}>
-            SkillSwap AI supports any domain—from coding and languages to crafts and life skills.
+            SWAPSPEAR supports any domain—from coding and languages to crafts and life skills.
           </p>
         </div>
         <button type="button" className="btn btn-primary" onClick={() => setModalOpen(true)}>

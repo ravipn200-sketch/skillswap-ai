@@ -1,4 +1,4 @@
-import uuid
+﻿import uuid
 from datetime import datetime
 from typing import Any, Dict, Optional
 
@@ -92,7 +92,7 @@ class Certificate(Base, ExtraDataMixin):
     entity_title_snapshot: Mapped[str] = mapped_column(String(200), default="", nullable=False)
     completion_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
-    issuer_name: Mapped[str] = mapped_column(String(100), default="SkillSwap AI", nullable=False)
+    issuer_name: Mapped[str] = mapped_column(String(100), default="SWAPSPEAR", nullable=False)
     status: Mapped[str] = mapped_column(String(32), default="issued", nullable=False)
     revoked_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     revocation_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)

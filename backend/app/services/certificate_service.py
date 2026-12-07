@@ -1,4 +1,4 @@
-import secrets
+﻿import secrets
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
@@ -36,7 +36,7 @@ def _serialize_certificate(doc: Dict[str, Any]) -> Dict[str, Any]:
         "entity_title_snapshot": doc.get("entity_title_snapshot", ""),
         "completion_date": completion_date.isoformat() if hasattr(completion_date, "isoformat") else completion_date,
         "issued_at": issued_at.isoformat() if hasattr(issued_at, "isoformat") else issued_at,
-        "issuer_name": doc.get("issuer_name", "SkillSwap AI"),
+        "issuer_name": doc.get("issuer_name", "SWAPSPEAR"),
         "status": doc.get("status", "issued"),
         "revoked_at": revoked_at.isoformat() if hasattr(revoked_at, "isoformat") else revoked_at,
         "revocation_reason": doc.get("revocation_reason"),
@@ -238,7 +238,7 @@ async def issue_certificate(
         "entity_title_snapshot": eligibility["entity_title"],
         "completion_date": eligibility["completion_date"],
         "issued_at": now,
-        "issuer_name": "SkillSwap AI",
+        "issuer_name": "SWAPSPEAR",
         "status": "issued",
         "revoked_at": None,
         "revocation_reason": None,
@@ -363,7 +363,7 @@ async def verify_certificate_by_code(verification_code: str) -> Dict[str, Any]:
         "certificate_type": doc.get("certificate_type", ""),
         "issued_at": issued_at.isoformat() if hasattr(issued_at, "isoformat") else issued_at,
         "completion_date": completion_date.isoformat() if hasattr(completion_date, "isoformat") else completion_date,
-        "issuer_name": doc.get("issuer_name", "SkillSwap AI"),
+        "issuer_name": doc.get("issuer_name", "SWAPSPEAR"),
         "revoked_at": revoked_at.isoformat() if hasattr(revoked_at, "isoformat") else revoked_at,
         "revocation_reason": doc.get("revocation_reason"),
         "disclaimer": "Platform-issued completion certificate; not an accredited academic degree.",

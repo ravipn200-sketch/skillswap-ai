@@ -10,6 +10,11 @@ export async function fetchCourseDetail(courseId) {
   return response.data?.data;
 }
 
+export async function checkInstructorEligibility(params = {}) {
+  const response = await apiClient.get('/courses/instructor-eligibility', { params });
+  return response.data?.data;
+}
+
 export async function createCourse(payload) {
   const response = await apiClient.post('/courses', payload);
   return response.data?.data;

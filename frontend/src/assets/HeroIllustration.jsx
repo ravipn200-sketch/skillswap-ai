@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 
 export default function HeroIllustration() {
   return (
@@ -17,7 +17,7 @@ export default function HeroIllustration() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="SkillSwap AI learning and mentorship illustration"
+        aria-label="SWAPSPEAR learning and mentorship illustration"
       >
         <rect x="24" y="28" width="432" height="344" rx="32" fill="#FFFFFF" stroke="#242B28" strokeOpacity="0.08" strokeWidth="2" />
         <circle cx="118" cy="112" r="54" fill="#D9E8C5" />

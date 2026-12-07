@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LogIn } from 'lucide-react';
@@ -46,7 +46,7 @@ export default function LoginPage() {
           <span className="badge badge-accent" style={{ width: 'fit-content' }}>
             Welcome back
           </span>
-          <h1 style={{ fontSize: '1.75rem' }}>Sign in to SkillSwap AI</h1>
+          <h1 style={{ fontSize: '1.75rem' }}>Sign in to SWAPSPEAR</h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
             Continue your learning path, mentorship sessions, and skill swaps.
           </p>
@@ -110,7 +110,7 @@ export default function LoginPage() {
         </form>
 
         <p style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)', textAlign: 'center' }}>
-          New to SkillSwap AI?{' '}
+          New to SWAPSPEAR?{' '}
           <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
             Create an account
           </Link>

@@ -1,4 +1,4 @@
-import io
+﻿import io
 from typing import Any, Dict
 
 import qrcode
@@ -20,7 +20,7 @@ def generate_certificate_pdf_bytes(cert: Dict[str, Any], verification_url: str) 
     buffer = io.BytesIO()
     width, height = landscape(A4)
     c = canvas.Canvas(buffer, pagesize=landscape(A4))
-    c.setTitle(f"SkillSwap AI Certificate - {cert.get('certificate_id', '')}")
+    c.setTitle(f"SWAPSPEAR Certificate - {cert.get('certificate_id', '')}")
 
     # Background & decorative borders
     c.setFillColor(IVORY)
@@ -85,7 +85,7 @@ def generate_certificate_pdf_bytes(cert: Dict[str, Any], verification_url: str) 
     completion_date = str(cert.get("completion_date", ""))[:10]
     c.setFont("Helvetica-Bold", 10)
     c.setFillColor(FOREST_GREEN)
-    c.drawString(64, 118, f"Issued By: {cert.get('issuer_name', 'SkillSwap AI')}")
+    c.drawString(64, 118, f"Issued By: {cert.get('issuer_name', 'SWAPSPEAR')}")
     c.setFont("Helvetica", 10)
     c.setFillColor(CHARCOAL)
     c.drawString(64, 100, f"Issue Date: {issued_at}")

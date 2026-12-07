@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+﻿from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from app.db.id_utils import is_valid_uuid, new_uuid, parse_uuid
 
@@ -11,7 +11,7 @@ DEFAULT_ACHIEVEMENTS: List[Dict[str, Any]] = [
     {
         "achievement_key": "first_course_enrolled",
         "title": "First Course Enrolled",
-        "description": "Enrolled in your very first SkillSwap AI course.",
+        "description": "Enrolled in your very first SWAPSPEAR course.",
         "category": "Learning",
         "badge_icon": "BookOpen",
         "rule_metric": "courses_enrolled",
@@ -92,7 +92,7 @@ DEFAULT_ACHIEVEMENTS: List[Dict[str, Any]] = [
     {
         "achievement_key": "first_community_joined",
         "title": "First Community Joined",
-        "description": "Joined a SkillSwap AI learning community.",
+        "description": "Joined a SWAPSPEAR learning community.",
         "category": "Community",
         "badge_icon": "Users",
         "rule_metric": "communities_joined",

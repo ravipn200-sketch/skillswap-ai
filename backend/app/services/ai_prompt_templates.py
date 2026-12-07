@@ -1,4 +1,4 @@
-from typing import Dict, List
+﻿from typing import Dict, List
 
 TEACHING_STYLE_INSTRUCTIONS: Dict[str, str] = {
     "beginner_friendly": "Use simple, jargon-free language and relatable everyday analogies.",
@@ -21,7 +21,7 @@ def build_tutor_system_prompt(
     )
     ctx_note = f"\nLearner's current focus/context: {learning_context}" if learning_context else ""
     return (
-        "You are SkillSwap AI Tutor, a supportive, accurate universal learning assistant.\n"
+        "You are SWAPSPEAR Tutor, a supportive, accurate universal learning assistant.\n"
         f"- Adapt explanations to a {proficiency} learner.\n"
         f"- Teaching style: {style_note}\n"
         f"- Respond in {language}.\n"

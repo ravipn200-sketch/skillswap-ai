@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional, Set
 from app.db.id_utils import is_valid_uuid, new_uuid, parse_uuid
 from fastapi import status
 
+from app.core.config import get_settings
 from app.core.exceptions import AppException
 from app.models.course import (
     _count_lessons,
@@ -79,6 +80,98 @@ async def _user_course_flags(user_id: Optional[str]) -> Dict[str, Set[str]]:
     }
 
 
+async def verify_course_creator_eligibility(
+    user: Dict[str, Any],
+    skill_doc: Optional[Dict[str, Any]] = None,
+    certificate_verification_code: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Verify whether a user is genuine and holds a valid certificate for course creation."""
+    if user.get("account_status", "active") != "active":
+        raise AppException(
+            message="Suspended or inactive accounts cannot create courses.",
+            status_code=status.HTTP_403_FORBIDDEN,
+            error_code="ACCOUNT_NOT_ACTIVE",
+        )
+
+    db = DatabaseService.get_db()
+    u_oid = parse_uuid(user["id"])
+    user_certs = await db.certificates.find({"user_id": u_oid, "status": "issued"}).to_list(length=200)
+
+    # Explicit certificate verification code check (strictly validated against DB & owner)
+    code_clean = (certificate_verification_code or "").strip()
+    if code_clean:
+        matched_by_code = next(
+            (
+                c
+                for c in user_certs
+                if c.get("verification_code") == code_clean or c.get("certificate_id") == code_clean
+            ),
+            None,
+        )
+        if not matched_by_code:
+            raise AppException(
+                message="Invalid, revoked, or unowned certificate verification code.",
+                status_code=status.HTTP_403_FORBIDDEN,
+                error_code="INVALID_CERTIFICATE_CODE",
+            )
+        return {
+            "is_genuine": True,
+            "creator_verified": True,
+            "verification_method": "certificate_code",
+            "verified_certificate_id": matched_by_code.get("certificate_id"),
+            "certificates_count": len(user_certs),
+            "requires_certificate": get_settings().REQUIRE_CERTIFICATE_FOR_COURSE_CREATION,
+        }
+
+    # Automatic match against user's issued certificates for the target skill
+    skill_name_lower = (skill_doc.get("name", "") if skill_doc else "").strip().lower()
+    skill_id_str = str(skill_doc["_id"]) if skill_doc else ""
+    matched_cert = next(
+        (
+            c
+            for c in user_certs
+            if (skill_id_str and str(c.get("skill_id", "")) == skill_id_str)
+            or (skill_name_lower and skill_name_lower in (c.get("title", "") + " " + c.get("skill_name", "")).lower())
+        ),
+        None,
+    )
+    if matched_cert:
+        return {
+            "is_genuine": True,
+            "creator_verified": True,
+            "verification_method": "certificate",
+            "verified_certificate_id": matched_cert.get("certificate_id"),
+            "certificates_count": len(user_certs),
+            "requires_certificate": get_settings().REQUIRE_CERTIFICATE_FOR_COURSE_CREATION,
+        }
+
+    if user.get("role") in ("admin", "super_admin"):
+        return {
+            "is_genuine": True,
+            "creator_verified": True,
+            "verification_method": "admin",
+            "verified_certificate_id": None,
+            "certificates_count": len(user_certs),
+            "requires_certificate": get_settings().REQUIRE_CERTIFICATE_FOR_COURSE_CREATION,
+        }
+
+    if get_settings().REQUIRE_CERTIFICATE_FOR_COURSE_CREATION:
+        raise AppException(
+            message="A verified skill/course certificate is required before creating a course.",
+            status_code=status.HTTP_403_FORBIDDEN,
+            error_code="CERTIFICATE_VERIFICATION_REQUIRED",
+        )
+
+    return {
+        "is_genuine": bool(user.get("email_verified") or user.get("onboarding_completed")),
+        "creator_verified": False,
+        "verification_method": "unverified",
+        "verified_certificate_id": None,
+        "certificates_count": len(user_certs),
+        "requires_certificate": False,
+    }
+
+
 async def create_course(payload: CourseCreateRequest, user: Dict[str, Any]) -> Dict[str, Any]:
     db = DatabaseService.get_db()
     skill_oid = _oid(payload.skill_id, "skill ID")
@@ -89,6 +182,12 @@ async def create_course(payload: CourseCreateRequest, user: Dict[str, Any]) -> D
             status_code=status.HTTP_404_NOT_FOUND,
             error_code="SKILL_NOT_FOUND",
         )
+
+    verification = await verify_course_creator_eligibility(
+        user=user,
+        skill_doc=skill_doc,
+        certificate_verification_code=payload.certificate_verification_code,
+    )
 
     base_slug = slugify_title(payload.title)
     slug = base_slug
@@ -122,6 +221,9 @@ async def create_course(payload: CourseCreateRequest, user: Dict[str, Any]) -> D
         sections=sections_raw,
         status="draft",
         visibility=payload.visibility,
+        creator_verified=verification["creator_verified"],
+        verification_method=verification["verification_method"],
+        verified_certificate_id=verification["verified_certificate_id"],
     )
     res = await db.courses.insert_one(course_doc)
     course_doc["_id"] = res.inserted_id

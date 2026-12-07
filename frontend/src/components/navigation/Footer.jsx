@@ -1,4 +1,4 @@
-export default function Footer() {
+﻿export default function Footer() {
   return (
     <footer
       style={{
@@ -21,7 +21,7 @@ export default function Footer() {
         }}
       >
         <span>
-          <strong style={{ color: 'var(--color-primary)' }}>SkillSwap AI</strong> — Universal
+          <strong style={{ color: 'var(--color-primary)' }}>SWAPSPEAR</strong> — Universal
           Learning &amp; Knowledge Exchange
         </span>
         <span>Foundation Platform &bull; FastAPI + React + MongoDB</span>

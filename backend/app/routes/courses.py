@@ -49,6 +49,7 @@ from app.services.course_service import (
     submit_quiz,
     unsave_course_for_user,
     update_course,
+    verify_course_creator_eligibility,
 )
 from app.utils.responses import success_response
 
@@ -95,6 +96,27 @@ async def create_new_course(
     """Create a new draft course linked to an existing catalog skill."""
     data = await create_course(payload, current_user)
     return success_response(data=data, message="Course draft created")
+
+
+@router.get("/courses/instructor-eligibility", response_model=APIResponse[Dict[str, Any]])
+async def get_instructor_eligibility(
+    skill_id: Optional[str] = Query(default=None),
+    certificate_verification_code: Optional[str] = Query(default=None),
+    current_user: dict = Depends(get_current_user),
+):
+    """Check whether the current user is genuine and holds a verified certificate to create a course."""
+    from app.services.database_service import DatabaseService
+    from app.db.id_utils import is_valid_uuid, parse_uuid
+
+    skill_doc = None
+    if skill_id and is_valid_uuid(skill_id):
+        skill_doc = await DatabaseService.get_db().skills.find_one({"_id": parse_uuid(skill_id)})
+    data = await verify_course_creator_eligibility(
+        user=current_user,
+        skill_doc=skill_doc,
+        certificate_verification_code=certificate_verification_code,
+    )
+    return success_response(data=data, message="Instructor eligibility checked")
 
 
 @router.get("/courses/{course_id}", response_model=APIResponse[CourseOut])

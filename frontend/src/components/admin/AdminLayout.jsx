@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 import { fetchAdminSession } from '../../services/adminService';
@@ -42,7 +42,7 @@ export default function AdminLayout() {
             Administrative Access Required
           </h1>
           <p className="mt-2 text-sm text-[#242B28]/75">
-            Your account does not have permission to access the SkillSwap AI Admin Portal.
+            Your account does not have permission to access the SWAPSPEAR Admin Portal.
           </p>
           <Link
             to="/dashboard"

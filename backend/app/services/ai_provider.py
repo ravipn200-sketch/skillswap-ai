@@ -95,6 +95,26 @@ class OpenAICompatibleProvider(BaseAIProvider):
         }
 
 
+def _resolve_provider_endpoint(api_key: str, provider_name: str, model: str, base_url: str) -> tuple[str, str]:
+    """Resolve OpenAI-compatible base URL and model for OpenAI, Gemini, Groq, or custom endpoints."""
+    provider = (provider_name or "").strip().lower()
+    cleaned_key = (api_key or "").strip()
+    default_openai_url = "https://api.openai.com/v1"
+
+    if provider == "gemini" or (cleaned_key.startswith("AIza") and base_url.rstrip("/") == default_openai_url):
+        if "gemini" in (model or "").lower() and model.lower() not in ("gemini-2.0-flash",):
+            resolved_model = model
+        else:
+            resolved_model = "gemini-flash-lite-latest"
+        return "https://generativelanguage.googleapis.com/v1beta/openai", resolved_model
+
+    if provider == "groq" or (cleaned_key.startswith("gsk_") and base_url.rstrip("/") == default_openai_url):
+        resolved_model = model if model and model != "gpt-4o-mini" else "llama-3.3-70b-versatile"
+        return "https://api.groq.com/openai/v1", resolved_model
+
+    return base_url, model
+
+
 def get_ai_provider() -> BaseAIProvider:
     """Return configured AI provider or raise 503 if credentials are missing."""
     settings = get_settings()
@@ -107,9 +127,15 @@ def get_ai_provider() -> BaseAIProvider:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             error_code="AI_PROVIDER_NOT_CONFIGURED",
         )
-    return OpenAICompatibleProvider(
+    resolved_url, resolved_model = _resolve_provider_endpoint(
         api_key=settings.AI_API_KEY,
+        provider_name=settings.AI_PROVIDER,
         model=settings.AI_MODEL,
         base_url=settings.AI_BASE_URL,
+    )
+    return OpenAICompatibleProvider(
+        api_key=settings.AI_API_KEY,
+        model=resolved_model,
+        base_url=resolved_url,
         timeout_seconds=settings.AI_TIMEOUT_SECONDS,
     )

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Edit2, Plus, Trash2 } from 'lucide-react';
 import {
   LEARNING_DURATIONS,
@@ -56,7 +56,7 @@ export default function Step4LearningGoals({ goals, onChange }) {
       <div>
         <h2 style={{ fontSize: '1.4rem' }}>Skills you want to learn *</h2>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', marginTop: '0.25rem' }}>
-          Add at least one learning goal so SkillSwap AI can match you with mentors and courses.
+          Add at least one learning goal so SWAPSPEAR can match you with mentors and courses.
         </p>
       </div>
 

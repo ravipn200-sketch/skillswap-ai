@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { UserPlus } from 'lucide-react';
@@ -68,7 +68,7 @@ export default function RegisterPage() {
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
           <span className="badge badge-secondary" style={{ width: 'fit-content' }}>
-            Join SkillSwap AI
+            Join SWAPSPEAR
           </span>
           <h1 style={{ fontSize: '1.75rem' }}>Create your account</h1>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>

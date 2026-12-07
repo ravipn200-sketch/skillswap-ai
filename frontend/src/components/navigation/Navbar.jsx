@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { LogOut, Menu, Sparkles, X } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
@@ -22,7 +22,7 @@ export default function Navbar() {
           <span className="navbar-logo-badge">
             <Sparkles size={20} />
           </span>
-          <span>SkillSwap AI</span>
+          <span>SWAPSPEAR</span>
         </Link>
 
         <nav className="navbar-links" aria-label="Main navigation">

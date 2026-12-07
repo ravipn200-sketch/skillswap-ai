@@ -1,4 +1,4 @@
-from functools import lru_cache
+﻿from functools import lru_cache
 from pathlib import Path
 from typing import List
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
@@ -13,7 +13,7 @@ _DEFAULT_CA_CERT_PATH = str(_BACKEND_ROOT / "certs" / "prod-ca-2021.crt")
 class Settings(BaseSettings):
     """Application settings loaded from environment variables and .env file."""
 
-    APP_NAME: str = "SkillSwap AI API"
+    APP_NAME: str = "SWAPSPEAR API"
     APP_ENV: str = "development"
     APP_VERSION: str = "0.1.0"
     API_V1_PREFIX: str = "/api/v1"
@@ -59,6 +59,7 @@ class Settings(BaseSettings):
     AI_BASE_URL: str = "https://api.openai.com/v1"
     AI_TIMEOUT_SECONDS: int = 30
     AI_DAILY_MESSAGE_LIMIT: int = 50
+    REQUIRE_CERTIFICATE_FOR_COURSE_CREATION: bool = False
 
     # Optional S3-Compatible Object Storage (never exposed to frontend)
     S3_BUCKET: str = ""

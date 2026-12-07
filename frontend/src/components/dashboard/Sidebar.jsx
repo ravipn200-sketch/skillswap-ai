@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+﻿import { NavLink } from 'react-router-dom';
 import {
   Award,
   BookOpen,
@@ -62,7 +62,7 @@ export default function Sidebar({
             </div>
             {!collapsed && (
               <div className="dash-brand-text">
-                <span className="dash-brand-title">SkillSwap AI</span>
+                <span className="dash-brand-title">SWAPSPEAR</span>
                 <span className="dash-brand-tagline">
                   Learn Anything. Teach Something.
                 </span>

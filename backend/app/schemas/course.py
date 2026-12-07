@@ -49,6 +49,7 @@ class CourseCreateRequest(BaseModel):
     is_free: bool = True
     sections: List[SectionSchema] = Field(default_factory=list)
     visibility: Literal["public", "private"] = "public"
+    certificate_verification_code: Optional[str] = Field(default=None, max_length=120)
 
 
 class CourseUpdateRequest(BaseModel):
@@ -106,6 +107,9 @@ class CourseOut(BaseModel):
     review_count: int = 0
     is_saved: bool = False
     is_enrolled: bool = False
+    creator_verified: bool = False
+    verification_method: str = "unverified"
+    verified_certificate_id: Optional[str] = None
     published_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
