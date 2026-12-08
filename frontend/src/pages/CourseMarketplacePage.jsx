@@ -169,6 +169,8 @@ export default function CourseMarketplacePage() {
               paddingLeft: '2.75rem',
               borderRadius: 'var(--radius-pill)',
               backgroundColor: '#FFFFFF',
+              color: 'var(--color-text, #242B28)',
+              caretColor: 'var(--color-text, #242B28)',
             }}
             placeholder="Search courses by title, skill, or instructor..."
             value={query}

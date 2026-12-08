@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import FormattedAIMessage from '../components/ai/FormattedAIMessage';
 import {
   AlertTriangle,
   Bot,
@@ -347,7 +348,11 @@ export default function AIAssistantPage() {
                     border: msg.role === 'assistant' ? '1px solid var(--color-border)' : 'none',
                   }}
                 >
-                  <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.92rem' }}>{msg.content}</div>
+                  {msg.role === 'assistant' ? (
+                    <FormattedAIMessage content={msg.content} />
+                  ) : (
+                    <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.92rem' }}>{msg.content}</div>
+                  )}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginTop: '0.4rem', fontSize: '0.72rem', opacity: 0.75 }}>
                     <span>{new Date(msg.created_at).toLocaleTimeString()}</span>
                     {msg.role === 'assistant' && (
